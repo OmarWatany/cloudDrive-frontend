@@ -22,6 +22,7 @@ export default function Dashboard() {
     const [showNewFolderModal, setShowNewFolderModal] = useState(false);
     const [previewFile, setPreviewFile] = useState<FileItem | null>(null);
     const [sidebarSection, setSidebarSection] = useState<string>("my-drive");
+    const [sidebarOpen, setSidebarOpen] = useState(true);
 
     const filteredFiles = files
         .filter((file) => {
@@ -107,28 +108,33 @@ export default function Dashboard() {
     const breadcrumbs = getBreadcrumbs(files, currentFolder);
 
     return (
-        <div className="flex h-screen bg-background font-sans text-foreground">
-            <Sidebar
-                currentSection={sidebarSection}
-                onSectionChange={(section) => {
-                    setSidebarSection(section);
-                    if (section === "my-drive") setCurrentFolder(null);
-                }}
-                onNewClick={() => setShowUploadModal(true)}
-                storageUsed={2.4}
-                storageTotal={15}
+        <div className="flex flex-col h-screen bg-background font-sans text-foreground">
+            <Header
+                onMenuClick={() => setSidebarOpen(!sidebarOpen)}
+                searchQuery={searchQuery}
+                onSearchChange={setSearchQuery}
+                view={view}
+                onViewChange={setView}
+                sortBy={sortBy}
+                onSortChange={setSortBy}
+                user={user}
+                onLogout={logout}
             />
-            <div className="flex-1 flex flex-col overflow-hidden">
-                <Header
-                    searchQuery={searchQuery}
-                    onSearchChange={setSearchQuery}
-                    view={view}
-                    onViewChange={setView}
-                    sortBy={sortBy}
-                    onSortChange={setSortBy}
-                    user={user}
-                    onLogout={logout}
-                />
+
+            <div className="flex flex-1 overflow-hidden">
+                {sidebarOpen && (
+                    <Sidebar
+                        currentSection={sidebarSection}
+                        onSectionChange={(section) => {
+                            setSidebarSection(section);
+                            if (section === "my-drive") setCurrentFolder(null);
+                        }}
+                        onNewClick={() => setShowUploadModal(true)}
+                        storageUsed={2.4}
+                        storageTotal={15}
+                    />
+                )}
+
                 <main className="flex-1 overflow-auto p-6">
                     <div className="mb-4 flex items-center justify-between">
                         <Breadcrumbs

@@ -1,4 +1,4 @@
-import { Search, Grid3X3, List, SlidersHorizontal, Bell, LogOut } from "lucide-react"
+import { Search, Grid3X3, List, SlidersHorizontal, Bell, LogOut, Menu } from "lucide-react"
 import type { ViewType, SortOption } from "@/lib/types"
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger, DropdownMenuSeparator } from "@/components/ui/dropdown-menu"
 import { Link } from "react-router-dom";
@@ -9,6 +9,7 @@ interface User {
 }
 
 interface HeaderProps {
+  onMenuClick: () => void;
   searchQuery: string
   onSearchChange: (query: string) => void
   view: ViewType
@@ -23,9 +24,20 @@ const getInitials = (name: string) => {
   return name.split(' ').map(n => n[0]).join('').toUpperCase().slice(0, 2);
 };
 
-export function Header({ searchQuery, onSearchChange, view, onViewChange, sortBy, onSortChange, user, onLogout }: HeaderProps) {
+export function Header({ onMenuClick, searchQuery, onSearchChange, view, onViewChange, sortBy, onSortChange, user, onLogout }: HeaderProps) {
   return (
     <header className="h-16 border-b border-border flex items-center justify-between px-6 bg-card">
+
+      {/* Left section */}
+      <div className="flex items-center gap-4">
+        <button
+          onClick={onMenuClick}
+          className="p-5 hover:bg-secondary rounded-full transition-colors text-foreground"
+        >
+          <Menu className="w-6 h-6" />
+        </button>
+      </div>
+
       <div className="flex-1 max-w-2xl">
         <div className="relative">
           <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-muted-foreground" />
