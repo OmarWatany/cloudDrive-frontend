@@ -1,5 +1,3 @@
-"use client"
-
 import { Star, MoreVertical, Trash2 } from "lucide-react"
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/ui/dropdown-menu"
 import { getFileIcon, formatFileSize, formatDate } from "@/lib/utils"
@@ -7,11 +5,11 @@ import type { FileItem } from "@/lib/types"
 
 interface FileListProps {
   files: FileItem[]
-  selectedFiles: string[]
+  selectedFiles: number[]
   onFileClick: (file: FileItem) => void
-  onSelect: (fileId: string, multi: boolean) => void
-  onToggleStar: (fileId: string) => void
-  onDelete: (fileId: string) => void
+  onSelect: (fileId: number, multi: boolean) => void
+  onToggleStar: (fileId: number) => void
+  onDelete: (fileId: number) => void
 }
 
 export function FileList({ files, selectedFiles, onFileClick, onSelect, onToggleStar, onDelete }: FileListProps) {
@@ -42,9 +40,8 @@ export function FileList({ files, selectedFiles, onFileClick, onSelect, onToggle
                     onFileClick(file)
                   }
                 }}
-                className={`border-b border-border last:border-b-0 cursor-pointer transition-colors ${
-                  isSelected ? "bg-primary/10" : "hover:bg-secondary/50"
-                }`}
+                className={`border-b border-border last:border-b-0 cursor-pointer transition-colors ${isSelected ? "bg-primary/10" : "hover:bg-secondary/50"
+                  }`}
               >
                 <td className="px-4 py-3">
                   <div className="flex items-center gap-3">

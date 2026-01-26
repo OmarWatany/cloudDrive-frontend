@@ -1,13 +1,16 @@
 export interface FileItem {
-  id: string
+  id: number
   name: string
   type: string
   size?: number
-  parentId: string | null
+  parentId: number | null
   modifiedAt: string
   starred: boolean
   trashed: boolean
+  shared: boolean
   thumbnail?: string
+  key: string
+  url: string
 }
 
 export type ViewType = "grid" | "list"

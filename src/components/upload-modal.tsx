@@ -1,5 +1,3 @@
-"use client";
-
 import type React from "react";
 
 import { useState, useCallback } from "react";
@@ -9,7 +7,7 @@ import type { FileItem } from "@/lib/types";
 interface UploadModalProps {
   onClose: () => void;
   onUpload: (files: FileItem[]) => void;
-  currentFolder: string | null;
+  currentFolder: number | null;
 }
 
 export function UploadModal({
@@ -46,8 +44,9 @@ export function UploadModal({
   };
 
   const handleUpload = () => {
+    // TODO: let database handle {id, key, url,thumbnail}
     const newFiles: FileItem[] = selectedFiles.map((file, index) => ({
-      id: `file-${Date.now()}-${index}`,
+      id: 0,
       name: file.name,
       type: getFileType(file.type),
       size: file.size,
@@ -55,6 +54,9 @@ export function UploadModal({
       modifiedAt: new Date().toISOString(),
       starred: false,
       trashed: false,
+      shared: false,
+      key: '',
+      url: '',
     }));
     onUpload(newFiles);
   };
@@ -80,11 +82,10 @@ export function UploadModal({
             onDragLeave={handleDrag}
             onDragOver={handleDrag}
             onDrop={handleDrop}
-            className={`border-2 border-dashed rounded-xl p-8 text-center transition-colors ${
-              dragActive
-                ? "border-primary bg-primary/10"
-                : "border-border hover:border-primary/50"
-            }`}
+            className={`border-2 border-dashed rounded-xl p-8 text-center transition-colors ${dragActive
+              ? "border-primary bg-primary/10"
+              : "border-border hover:border-primary/50"
+              }`}
           >
             <Upload className="w-12 h-12 mx-auto mb-4 text-muted-foreground" />
             <p className="text-sm mb-2">Drag and drop files here, or</p>

@@ -5,11 +5,11 @@ import type { FileItem } from "@/lib/types"
 
 interface FileGridProps {
   files: FileItem[]
-  selectedFiles: string[]
+  selectedFiles: number[]
   onFileClick: (file: FileItem) => void
-  onSelect: (fileId: string, multi: boolean) => void
-  onToggleStar: (fileId: string) => void
-  onDelete: (fileId: string) => void
+  onSelect: (fileId: number, multi: boolean) => void
+  onToggleStar: (fileId: number) => void
+  onDelete: (fileId: number) => void
 }
 
 export function FileGrid({ files, selectedFiles, onFileClick, onSelect, onToggleStar, onDelete }: FileGridProps) {
