@@ -1,4 +1,5 @@
-import { Search, Grid3X3, List, SlidersHorizontal, Bell, LogOut, Menu } from "lucide-react"
+import { Search, Grid3X3, List, SlidersHorizontal, Bell, LogOut, Menu, Sun, Moon } from "lucide-react"
+import { useTheme } from "next-themes"
 import type { ViewType, SortOption } from "@/lib/types"
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger, DropdownMenuSeparator } from "@/components/ui/dropdown-menu"
 import { Link } from "react-router-dom";
@@ -25,6 +26,7 @@ const getInitials = (name: string) => {
 };
 
 export function Header({ onMenuClick, searchQuery, onSearchChange, view, onViewChange, sortBy, onSortChange, user, onLogout }: HeaderProps) {
+  const { theme, setTheme } = useTheme()
   return (
     <header className="h-16 border-b border-border flex items-center justify-between px-6 bg-card">
 
@@ -92,6 +94,16 @@ export function Header({ onMenuClick, searchQuery, onSearchChange, view, onViewC
           <Bell className="w-5 h-5 text-muted-foreground" />
         </button>
 
+        <button
+          onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
+          className="p-2 rounded-lg hover:bg-secondary transition-colors ml-2"
+        >
+          {theme === "dark" ? (
+            <Sun className="w-5 h-5 text-muted-foreground" />
+          ) : (
+            <Moon className="w-5 h-5 text-muted-foreground" />
+          )}
+        </button>
 
         {user ? (
           <DropdownMenu>

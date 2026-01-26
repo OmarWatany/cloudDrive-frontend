@@ -10,6 +10,7 @@ import LandingPage from "@/pages/LandingPage";
 import LoginPage from "@/pages/LoginPage";
 import SignupPage from "@/pages/SignupPage";
 import NotFound from "@/pages/NotFound";
+import { ThemeProvider } from "./components/theme-provider";
 
 const queryClient = new QueryClient();
 
@@ -40,15 +41,17 @@ function AppRoutes() {
 export default function App() {
     return (
         <QueryClientProvider client={queryClient}>
-            <AuthProvider>
-                <TooltipProvider>
-                    <Toaster />
-                    <Sonner />
-                    <BrowserRouter>
-                        <AppRoutes />
-                    </BrowserRouter>
-                </TooltipProvider>
-            </AuthProvider>
+            <ThemeProvider defaultTheme="dark" storageKey="vite-ui-theme" attribute="class">
+                <AuthProvider>
+                    <TooltipProvider>
+                        <Toaster />
+                        <Sonner />
+                        <BrowserRouter>
+                            <AppRoutes />
+                        </BrowserRouter>
+                    </TooltipProvider>
+                </AuthProvider>
+            </ThemeProvider>
         </QueryClientProvider>
     );
 }
