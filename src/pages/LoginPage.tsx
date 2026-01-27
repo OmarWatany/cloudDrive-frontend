@@ -17,7 +17,7 @@ export default function LoginPage() {
         try {
             const success = await login(email, password);
             if (success) {
-                navigate("/dashboard");
+                navigate("/");
             } else {
                 toast.error("Invalid credentials");
             }
@@ -32,20 +32,32 @@ export default function LoginPage() {
         <div className="min-h-screen bg-background flex items-center justify-center p-4">
             <div className="w-full max-w-md space-y-8">
                 <div className="text-center">
-                    <Link to="/" className="inline-flex items-center gap-2 mb-6 hover:opacity-80 transition-opacity">
+                    <Link
+                        to="/"
+                        className="inline-flex items-center gap-2 mb-6 hover:opacity-80 transition-opacity"
+                    >
                         <div className="w-10 h-10 bg-primary/10 rounded-xl flex items-center justify-center">
                             <Cloud className="w-6 h-6 text-primary" />
                         </div>
                         <span className="font-bold text-2xl">CloudDrive</span>
                     </Link>
-                    <h2 className="text-3xl font-bold tracking-tight">Welcome back</h2>
-                    <p className="text-muted-foreground mt-2">Enter your credentials to access your drive</p>
+                    <h2 className="text-3xl font-bold tracking-tight">
+                        Welcome back
+                    </h2>
+                    <p className="text-muted-foreground mt-2">
+                        Enter your credentials to access your drive
+                    </p>
                 </div>
 
                 <div className="bg-card border rounded-xl shadow-sm p-6 sm:p-8">
                     <form onSubmit={handleSubmit} className="space-y-4">
                         <div className="space-y-2">
-                            <label htmlFor="email" className="text-sm font-medium leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70">Email</label>
+                            <label
+                                htmlFor="email"
+                                className="text-sm font-medium leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70"
+                            >
+                                Email
+                            </label>
                             <input
                                 id="email"
                                 type="email"
@@ -57,7 +69,12 @@ export default function LoginPage() {
                             />
                         </div>
                         <div className="space-y-2">
-                            <label htmlFor="password" className="text-sm font-medium leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70">Password</label>
+                            <label
+                                htmlFor="password"
+                                className="text-sm font-medium leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70"
+                            >
+                                Password
+                            </label>
                             <input
                                 id="password"
                                 type="password"
@@ -73,13 +90,24 @@ export default function LoginPage() {
                             disabled={isLoading}
                             className="w-full inline-flex items-center justify-center whitespace-nowrap rounded-md text-sm font-medium ring-offset-background transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 bg-primary text-primary-foreground hover:bg-primary/90 h-10 py-2 mt-4"
                         >
-                            {isLoading ? "Signing in..." : <span className="flex items-center gap-2">Sign In <ArrowRight className="w-4 h-4" /></span>}
+                            {isLoading ? (
+                                "Signing in..."
+                            ) : (
+                                <span className="flex items-center gap-2">
+                                    Sign In <ArrowRight className="w-4 h-4" />
+                                </span>
+                            )}
                         </button>
                     </form>
 
                     <div className="mt-6 text-center text-sm">
-                        <span className="text-muted-foreground">Don't have an account? </span>
-                        <Link to="/signup" className="font-medium text-primary hover:underline">
+                        <span className="text-muted-foreground">
+                            Don't have an account?{" "}
+                        </span>
+                        <Link
+                            to="/signup"
+                            className="font-medium text-primary hover:underline"
+                        >
                             Create an account
                         </Link>
                     </div>

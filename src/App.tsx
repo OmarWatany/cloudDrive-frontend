@@ -21,18 +21,30 @@ function AppRoutes() {
 
     return (
         <Routes>
-            <Route path="/" element={user ? <Navigate to="/dashboard" replace /> : <LandingPage />} />
             <Route
-                path="/dashboard"
+                path="/"
                 element={
-                    <ProtectedRoute>
-                        <Dashboard />
-                    </ProtectedRoute>
+                    user ? (
+                        <ProtectedRoute>
+                            <Dashboard />
+                        </ProtectedRoute>
+                    ) : (
+                        <LandingPage />
+                    )
                 }
             />
-            <Route path="/landing" element={<LandingPage />} />
-            <Route path="/login" element={user ? <Navigate to="/dashboard" replace /> : <LoginPage />} />
-            <Route path="/signup" element={user ? <Navigate to="/dashboard" replace /> : <SignupPage />} />
+            <Route
+                path="/login"
+                element={
+                    user ? <Navigate to="/dashboard" replace /> : <LoginPage />
+                }
+            />
+            <Route
+                path="/signup"
+                element={
+                    user ? <Navigate to="/dashboard" replace /> : <SignupPage />
+                }
+            />
             <Route path="*" element={<NotFound />} />
         </Routes>
     );
@@ -41,7 +53,11 @@ function AppRoutes() {
 export default function App() {
     return (
         <QueryClientProvider client={queryClient}>
-            <ThemeProvider defaultTheme="dark" storageKey="vite-ui-theme" attribute="class">
+            <ThemeProvider
+                defaultTheme="dark"
+                storageKey="vite-ui-theme"
+                attribute="class"
+            >
                 <AuthProvider>
                     <TooltipProvider>
                         <Toaster />
