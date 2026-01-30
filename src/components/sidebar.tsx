@@ -1,4 +1,4 @@
-"use client";
+'use client';
 
 import {
   Cloud,
@@ -9,7 +9,7 @@ import {
   Plus,
   Users,
   Settings,
-} from "lucide-react";
+} from 'lucide-react';
 
 interface SidebarProps {
   currentSection: string;
@@ -27,11 +27,11 @@ export function Sidebar({
   storageTotal,
 }: SidebarProps) {
   const navItems = [
-    { id: "my-drive", label: "My Drive", icon: HardDrive },
-    { id: "shared", label: "Shared with me", icon: Users },
-    { id: "recent", label: "Recent", icon: Clock },
-    { id: "starred", label: "Starred", icon: Star },
-    { id: "trash", label: "Trash", icon: Trash2 },
+    { id: 'my-drive', label: 'My Drive', icon: HardDrive },
+    { id: 'shared', label: 'Shared with me', icon: Users },
+    { id: 'recent', label: 'Recent', icon: Clock },
+    { id: 'starred', label: 'Starred', icon: Star },
+    { id: 'trash', label: 'Trash', icon: Trash2 },
   ];
 
   const storagePercent = (storageUsed / storageTotal) * 100;
@@ -67,8 +67,8 @@ export function Sidebar({
               onClick={() => onSectionChange(item.id)}
               className={`w-full flex items-center gap-3 px-4 py-2.5 rounded-lg mb-1 transition-colors ${
                 isActive
-                  ? "bg-sidebar-accent text-sidebar-accent-foreground"
-                  : "text-sidebar-foreground hover:bg-sidebar-accent/50"
+                  ? 'bg-sidebar-accent text-sidebar-accent-foreground'
+                  : 'text-sidebar-foreground hover:bg-sidebar-accent/50'
               }`}
             >
               <Icon className="w-5 h-5" />

@@ -1,30 +1,38 @@
-"use client"
+'use client';
 
-import { X, Star, Trash2, Download, Share2, Info } from "lucide-react"
-import { getFileIcon, formatFileSize, formatDate } from "@/lib/utils"
-import type { FileItem } from "@/lib/types"
+import { X, Star, Trash2, Download, Share2, Info } from 'lucide-react';
+import { getFileIcon, formatFileSize, formatDate } from '@/lib/utils';
+import type { FileItem } from '@/lib/types';
 
 interface FilePreviewProps {
-  file: FileItem
-  onClose: () => void
-  onToggleStar: () => void
-  onDelete: () => void
+  file: FileItem;
+  onClose: () => void;
+  onToggleStar: () => void;
+  onDelete: () => void;
 }
 
-export function FilePreview({ file, onClose, onToggleStar, onDelete }: FilePreviewProps) {
-  const Icon = getFileIcon(file.type)
+export function FilePreview({
+  file,
+  onClose,
+  onToggleStar,
+  onDelete,
+}: FilePreviewProps) {
+  const Icon = getFileIcon(file.type);
 
   return (
     <div className="fixed inset-0 bg-background/90 backdrop-blur-sm flex z-50">
       <div className="flex-1 flex items-center justify-center p-8">
-        <button onClick={onClose} className="absolute top-4 left-4 p-2 rounded-lg hover:bg-secondary transition-colors">
+        <button
+          onClick={onClose}
+          className="absolute top-4 left-4 p-2 rounded-lg hover:bg-secondary transition-colors"
+        >
           <X className="w-6 h-6" />
         </button>
 
         <div className="max-w-4xl max-h-[80vh] flex items-center justify-center">
-          {file.type === "image" && file.thumbnail ? (
+          {file.type === 'image' && file.thumbnail ? (
             <img
-              src={file.thumbnail || "/placeholder.svg"}
+              src={file.thumbnail || '/placeholder.svg'}
               alt={file.name}
               className="max-w-full max-h-[80vh] object-contain rounded-lg"
             />
@@ -50,10 +58,12 @@ export function FilePreview({ file, onClose, onToggleStar, onDelete }: FilePrevi
           <button
             onClick={onToggleStar}
             className={`p-2 rounded-lg transition-colors ${
-              file.starred ? "text-warning bg-warning/10" : "hover:bg-secondary text-muted-foreground"
+              file.starred
+                ? 'text-warning bg-warning/10'
+                : 'hover:bg-secondary text-muted-foreground'
             }`}
           >
-            <Star className={`w-5 h-5 ${file.starred ? "fill-current" : ""}`} />
+            <Star className={`w-5 h-5 ${file.starred ? 'fill-current' : ''}`} />
           </button>
           <button className="p-2 rounded-lg hover:bg-secondary text-muted-foreground transition-colors">
             <Share2 className="w-5 h-5" />
@@ -95,5 +105,5 @@ export function FilePreview({ file, onClose, onToggleStar, onDelete }: FilePrevi
         </div>
       </aside>
     </div>
-  )
+  );
 }

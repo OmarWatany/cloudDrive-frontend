@@ -1,8 +1,8 @@
-import type React from "react";
+import type React from 'react';
 
-import { useState, useCallback } from "react";
-import { X, Upload, File } from "lucide-react";
-import type { FileItem } from "@/lib/types";
+import { useState, useCallback } from 'react';
+import { X, Upload, File } from 'lucide-react';
+import type { FileItem } from '@/lib/types';
 
 interface UploadModalProps {
   onClose: () => void;
@@ -21,9 +21,9 @@ export function UploadModal({
   const handleDrag = useCallback((e: React.DragEvent) => {
     e.preventDefault();
     e.stopPropagation();
-    if (e.type === "dragenter" || e.type === "dragover") {
+    if (e.type === 'dragenter' || e.type === 'dragover') {
       setDragActive(true);
-    } else if (e.type === "dragleave") {
+    } else if (e.type === 'dragleave') {
       setDragActive(false);
     }
   }, []);
@@ -82,10 +82,11 @@ export function UploadModal({
             onDragLeave={handleDrag}
             onDragOver={handleDrag}
             onDrop={handleDrop}
-            className={`border-2 border-dashed rounded-xl p-8 text-center transition-colors ${dragActive
-              ? "border-primary bg-primary/10"
-              : "border-border hover:border-primary/50"
-              }`}
+            className={`border-2 border-dashed rounded-xl p-8 text-center transition-colors ${
+              dragActive
+                ? 'border-primary bg-primary/10'
+                : 'border-border hover:border-primary/50'
+            }`}
           >
             <Upload className="w-12 h-12 mx-auto mb-4 text-muted-foreground" />
             <p className="text-sm mb-2">Drag and drop files here, or</p>
@@ -148,21 +149,21 @@ export function UploadModal({
 }
 
 function getFileType(mimeType: string): string {
-  if (mimeType.startsWith("image/")) return "image";
-  if (mimeType.startsWith("video/")) return "video";
-  if (mimeType.startsWith("audio/")) return "audio";
-  if (mimeType.includes("pdf")) return "pdf";
-  if (mimeType.includes("document") || mimeType.includes("word"))
-    return "document";
-  if (mimeType.includes("spreadsheet") || mimeType.includes("excel"))
-    return "spreadsheet";
-  if (mimeType.includes("presentation") || mimeType.includes("powerpoint"))
-    return "presentation";
-  return "file";
+  if (mimeType.startsWith('image/')) return 'image';
+  if (mimeType.startsWith('video/')) return 'video';
+  if (mimeType.startsWith('audio/')) return 'audio';
+  if (mimeType.includes('pdf')) return 'pdf';
+  if (mimeType.includes('document') || mimeType.includes('word'))
+    return 'document';
+  if (mimeType.includes('spreadsheet') || mimeType.includes('excel'))
+    return 'spreadsheet';
+  if (mimeType.includes('presentation') || mimeType.includes('powerpoint'))
+    return 'presentation';
+  return 'file';
 }
 
 function formatSize(bytes: number): string {
-  if (bytes < 1024) return bytes + " B";
-  if (bytes < 1024 * 1024) return (bytes / 1024).toFixed(1) + " KB";
-  return (bytes / (1024 * 1024)).toFixed(1) + " MB";
+  if (bytes < 1024) return bytes + ' B';
+  if (bytes < 1024 * 1024) return (bytes / 1024).toFixed(1) + ' KB';
+  return (bytes / (1024 * 1024)).toFixed(1) + ' MB';
 }

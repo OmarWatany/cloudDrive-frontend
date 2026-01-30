@@ -1,31 +1,34 @@
-"use client"
+'use client';
 
-import type React from "react"
+import type React from 'react';
 
-import { useState } from "react"
-import { X, Folder } from "lucide-react"
+import { useState } from 'react';
+import { X, Folder } from 'lucide-react';
 
 interface NewFolderModalProps {
-  onClose: () => void
-  onCreate: (name: string) => void
+  onClose: () => void;
+  onCreate: (name: string) => void;
 }
 
 export function NewFolderModal({ onClose, onCreate }: NewFolderModalProps) {
-  const [name, setName] = useState("")
+  const [name, setName] = useState('');
 
   const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault()
+    e.preventDefault();
     if (name.trim()) {
-      onCreate(name.trim())
+      onCreate(name.trim());
     }
-  }
+  };
 
   return (
     <div className="fixed inset-0 bg-background/80 backdrop-blur-sm flex items-center justify-center z-50">
       <div className="bg-card border border-border rounded-2xl w-full max-w-md mx-4 shadow-2xl">
         <div className="flex items-center justify-between p-4 border-b border-border">
           <h2 className="text-lg font-semibold">New folder</h2>
-          <button onClick={onClose} className="p-1.5 rounded-lg hover:bg-secondary transition-colors">
+          <button
+            onClick={onClose}
+            className="p-1.5 rounded-lg hover:bg-secondary transition-colors"
+          >
             <X className="w-5 h-5" />
           </button>
         </div>
@@ -37,7 +40,10 @@ export function NewFolderModal({ onClose, onCreate }: NewFolderModalProps) {
                 <Folder className="w-6 h-6 text-muted-foreground" />
               </div>
               <div className="flex-1">
-                <label htmlFor="folderName" className="text-sm text-muted-foreground">
+                <label
+                  htmlFor="folderName"
+                  className="text-sm text-muted-foreground"
+                >
                   Folder name
                 </label>
                 <input
@@ -72,5 +78,5 @@ export function NewFolderModal({ onClose, onCreate }: NewFolderModalProps) {
         </form>
       </div>
     </div>
-  )
+  );
 }

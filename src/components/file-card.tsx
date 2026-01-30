@@ -1,15 +1,15 @@
-"use client";
+'use client';
 
-import { Download, MoreVertical, Share2, Star, Trash2 } from "lucide-react";
+import { Download, MoreVertical, Share2, Star, Trash2 } from 'lucide-react';
 import {
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuItem,
   DropdownMenuSeparator,
   DropdownMenuTrigger,
-} from "@/components/ui/dropdown-menu";
-import type { FileItem } from "@/lib/types";
-import { formatDate, getFileIcon } from "@/lib/utils";
+} from '@/components/ui/dropdown-menu';
+import type { FileItem } from '@/lib/types';
+import { formatDate, getFileIcon } from '@/lib/utils';
 
 interface FileCardProps {
   file: FileItem;
@@ -41,14 +41,14 @@ export function FileCard({
       }}
       className={`group relative rounded-xl border transition-all cursor-pointer ${
         isSelected
-          ? "border-primary bg-primary/10"
-          : "border-border bg-card hover:border-primary/50 hover:bg-card/80"
+          ? 'border-primary bg-primary/10'
+          : 'border-border bg-card hover:border-primary/50 hover:bg-card/80'
       }`}
     >
       <div className="aspect-[4/3] flex items-center justify-center bg-secondary/30 rounded-t-xl">
         {file.thumbnail ? (
           <img
-            src={file.thumbnail || "/placeholder.svg"}
+            src={file.thumbnail || '/placeholder.svg'}
             alt={file.name}
             className="w-full h-full object-cover rounded-t-xl"
           />
@@ -90,7 +90,7 @@ export function FileCard({
               }}
             >
               <Star className="w-4 h-4 mr-2" />
-              {file.starred ? "Remove star" : "Add star"}
+              {file.starred ? 'Remove star' : 'Add star'}
             </DropdownMenuItem>
             <DropdownMenuItem onClick={(e) => e.stopPropagation()}>
               <Share2 className="w-4 h-4 mr-2" />

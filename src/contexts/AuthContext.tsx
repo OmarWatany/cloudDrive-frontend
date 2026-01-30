@@ -4,12 +4,10 @@ import {
   useState,
   useEffect,
   ReactNode,
-} from "react";
-
-interface User {
-  email: string;
-  name: string;
-}
+} from 'react';
+import { useQuery } from '@tanstack/react-query';
+import axiosClient from '@/lib/axios';
+import { User } from '@/lib/types';
 
 interface AuthContextType {
   user: User | null;
@@ -26,7 +24,7 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
   const [isLoading, setIsLoading] = useState(true);
 
   useEffect(() => {
-    const storedUser = localStorage.getItem("user");
+    const storedUser = localStorage.getItem('user');
     if (storedUser) {
       setUser(JSON.parse(storedUser));
     }
@@ -34,42 +32,59 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
   }, []);
 
   const login = async (email: string, password: string): Promise<boolean> => {
-    // Demo login - accepts any email/password
-    const users = JSON.parse(localStorage.getItem("users") || "{}");
-    const storedUser = users[email];
-
-    if (storedUser && storedUser.password === password) {
-      const userData = { email, name: storedUser.name };
+    const responce = await axiosClient.post('auth/login', {
+      email,
+      password,
+    });
+    if (responce) {
+      const userData = {
+        id: responce.data?.userId,
+        email: responce.data?.userEmail,
+        role: responce.data?.role,
+        profile: {
+          name: responce.data?.profile.name,
+        },
+        access_token: responce.data?.access_token,
+      };
       setUser(userData);
-      localStorage.setItem("user", JSON.stringify(userData));
+      localStorage.setItem('user', JSON.stringify(userData));
+      console.log(responce);
       return true;
     }
     return false;
   };
 
+  const [maxId, setMaxId] = useState(0);
   const signup = async (
     email: string,
     password: string,
     name: string,
   ): Promise<boolean> => {
-    const users = JSON.parse(localStorage.getItem("users") || "{}");
+    const users = JSON.parse(localStorage.getItem('users') || '{}');
 
     if (users[email]) {
       return false; // User already exists
     }
 
     users[email] = { password, name };
-    localStorage.setItem("users", JSON.stringify(users));
+    localStorage.setItem('users', JSON.stringify(users));
 
-    const userData = { email, name };
+    const userData = {
+      id: maxId,
+      email,
+      profile: { name },
+      role: 'USER',
+      access_token: 'ACCESS_TOKEN',
+    };
+    setMaxId(maxId + 1);
     setUser(userData);
-    localStorage.setItem("user", JSON.stringify(userData));
+    localStorage.setItem('user', JSON.stringify(userData));
     return true;
   };
 
   const logout = () => {
     setUser(null);
-    localStorage.removeItem("user");
+    localStorage.removeItem('user');
   };
 
   return (
@@ -82,7 +97,7 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
 export const useAuth = () => {
   const context = useContext(AuthContext);
   if (context === undefined) {
-    throw new Error("useAuth must be used within an AuthProvider");
+    throw new Error('useAuth must be used within an AuthProvider');
   }
   return context;
 };
